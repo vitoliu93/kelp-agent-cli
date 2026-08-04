@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-import { getDefaultModel } from "../env";
+import { getDefaultModel, getThinkingConfig } from "../env";
 import type { Logger } from "../logger";
 import { truncate } from "../logger";
 import type { SkillMeta } from "../skills/load-skills";
@@ -217,10 +217,10 @@ export async function runAgent(
 
     const stream = await deps.client.messages.create({
       model: getDefaultModel(),
-      max_tokens: 16000,
+      max_tokens: 32000,
       stream: true,
       system: systemPrompt,
-      thinking: { type: "enabled", budget_tokens: 10000 },
+      ...getThinkingConfig(),
       tools,
       messages,
     });

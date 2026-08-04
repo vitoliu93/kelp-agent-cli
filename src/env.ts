@@ -37,3 +37,18 @@ export function getAnthropicClientOptions(): ConstructorParameters<
 export function getDefaultModel(): string {
   return process.env.KELP_DEFAULT_MODEL || "anthropic/claude-haiku-4.5";
 }
+
+// ponytail: effort implies adaptive thinking (budget_tokens 400s on 4.6+ models),
+// so KELP_EFFORT switches both. KELP_EFFORT=off for models that reject effort.
+export function getThinkingConfig(): Pick<
+  Anthropic.MessageCreateParams,
+  "thinking" | "output_config"
+> {
+  const effort = process.env.KELP_EFFORT || "max";
+  return effort === "off"
+    ? { thinking: { type: "enabled", budget_tokens: 24000 } }
+    : {
+        thinking: { type: "adaptive" },
+        output_config: { effort: effort as Anthropic.OutputConfig["effort"] },
+      };
+}
