@@ -1,5 +1,12 @@
 <project_background>
 Personal TUI agent built from scratch with Bun + Claude Messages API. A learning project inspired by openclaw and claude agent sdk. CLI name: `kelp`.
+
+Goal: learn agent development by building, borrowing good ideas from open-source harnesses. Primary local references:
+
+- `/Users/liujiaxi/codebase/github/pi-mono` — Pi agent harness, self-extensible coding agent.
+- `/Users/liujiaxi/codebase/github/bub` — Bub, hook-first agent runtime (Python).
+
+When designing a new subsystem (loop, tools, hooks, session state), check how these two repos solve it first.
 </project_background>
 
 <self_iteration>
